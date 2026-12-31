@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "path": "metadata.csv",
+    "required": ["condition", "replicate", "mass_unit"],
+    "units": {"mass_unit": ["mg"]}
+  },
+  "matrices": [
+    {"path": "expression.tsv", "feature_pattern": "GENE[0-9]{3}", "nonnegative": true},
+    {"path": "metabolites.csv", "nonnegative": true}
+  ],
+  "fastq_pairs": [{"sample_id": "RICE_01", "r1": "R1.fastq", "r2": "R2.fastq"}]
+}

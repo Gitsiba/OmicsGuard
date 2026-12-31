@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "status": "fail",
+  "errors": 16,
+  "warnings": 1,
+  "checks": {
+    "examples/problematic/metadata.csv": {
+      "type": "metadata",
+      "rows": 4,
+      "unique_samples": 3
+    },
+    "examples/problematic/expression.tsv": {
+      "type": "matrix",
+      "rows": 3,
+      "samples": 2
+    },
+    "examples/problematic/metabolites.csv": {
+      "type": "matrix",
+      "rows": 2,
+      "samples": 2
+    },
+    "examples/problematic/R1.fastq | examples/problematic/R2.fastq": {
+      "type": "fastq_pair",
+      "r1_records": 2,
+      "r2_records": 1
+    }
+  },
+  "issues": [
+    {
+      "severity": "error",
+      "code": "MISSING_VALUE",
+      "source": "examples/problematic/metadata.csv",
+      "message": "Missing value in condition.",
+      "record": 3
+    },
+    {
+      "severity": "error",
+      "code": "DUPLICATE_SAMPLE_ID",
+      "source": "examples/problematic/metadata.csv",
+      "message": "Repeated sample ID: 'RICE_01'",
+      "record": 3
+    },
+    {
+      "severity": "error",
+      "code": "UNEXPECTED_UNIT",
+      "source": "examples/problematic/metadata.csv",
+      "message": "mass_unit='kg'; expected one of ['mg'].",
+      "record": 3
+    },
+    {
+      "severity": "warning",
+      "code": "POSSIBLE_ID_COLLISION",
+      "source": "examples/problematic/metadata.csv",
+      "message": "'rice_01' resembles 'RICE_01'; review manually.",
+      "record": 4
+    },
+    {
+      "severity": "error",
+      "code": "INVALID_SAMPLE_ID",
+      "source": "examples/problematic/metadata.csv",
+      "message": "Invalid sample ID: 'RICE 03'",
+      "record": 5
+    },
+    {
+      "severity": "error",
+      "code": "MISSING_MATRIX_SAMPLE",
+      "source": "examples/problematic/expression.tsv",
+      "message": "Sample IDs: ['RICE 03', 'rice_01']",
+      "record": 1
+    },
+    {
+      "severity": "error",
+      "code": "UNEXPECTED_MATRIX_SAMPLE",
+      "source": "examples/problematic/expression.tsv",
+      "message": "Sample IDs: ['RICE_02']",
+      "record": 1
+    },
+    {
+      "severity": "error",
+      "code": "INVALID_MEASUREMENT",
+      "source": "examples/problematic/expression.tsv",
+      "message": "Invalid numeric value for RICE_02: 'bad'",
+      "record": 2
+    },
+    {
+      "severity": "error",
+      "code": "DUPLICATE_FEATURE_ID",
+      "source": "examples/problematic/expression.tsv",
+      "message": "Repeated feature ID: 'GENE001'",
+      "record": 3
+    },
+    {
+      "severity": "error",
+      "code": "INVALID_MEASUREMENT",
+      "source": "examples/problematic/expression.tsv",
+      "message": "Invalid numeric value for RICE_01: '-1'",
+      "record": 3
+    },
+    {
+      "severity": "error",
+      "code": "MISSING_MEASUREMENT",
+      "source": "examples/problematic/expression.tsv",
+      "message": "Missing value for RICE_02.",
+      "record": 3
+    },
+    {
+      "severity": "error",
+      "code": "INVALID_FEATURE_ID",
+      "source": "examples/problematic/expression.tsv",
+      "message": "Invalid feature ID: 'BADID'",
+      "record": 4
+    },
+    {
+      "severity": "error",
+      "code": "MISSING_MATRIX_SAMPLE",
+      "source": "examples/problematic/metabolites.csv",
+      "message": "Sample IDs: ['RICE 03', 'rice_01']",
+      "record": 1
+    },
+    {
+      "severity": "error",
+      "code": "UNEXPECTED_MATRIX_SAMPLE",
+      "source": "examples/problematic/metabolites.csv",
+      "message": "Sample IDs: ['RICE_02']",
+      "record": 1
+    },
+    {
+      "severity": "error",
+      "code": "FASTQ_LENGTH",
+      "source": "examples/problematic/R2.fastq",
+      "message": "Sequence and quality lengths differ.",
+      "record": 1
+    },
+    {
+      "severity": "error",
+      "code": "FASTQ_PAIR_ID",
+      "source": "examples/problematic/R1.fastq | examples/problematic/R2.fastq",
+      "message": "Read identifiers differ: 'read001', 'read999'.",
+      "record": 1
+    },
+    {
+      "severity": "error",
+      "code": "FASTQ_PAIR_COUNT",
+      "source": "examples/problematic/R1.fastq | examples/problematic/R2.fastq",
+      "message": "Record counts differ: 2 vs 1.",
+      "record": null
+    }
+  ]
+}

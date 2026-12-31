@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omicsguard"
+version = "0.1.0"
+description = "Local, reproducible validation of bioinformatics research data"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Siba Pattanaik"}]
+keywords = ["bioinformatics", "metadata", "quality-control", "multi-omics"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Bio-Informatics"]
+dependencies = []
+
+[project.scripts]
+omicsguard = "omicsguard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

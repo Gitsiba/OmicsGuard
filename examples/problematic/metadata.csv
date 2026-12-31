@@ -1,0 +1,5 @@
+sample_id,condition,replicate,mass_unit
+RICE_01,control,1,mg
+RICE_01,,2,kg
+rice_01,treated,1,mg
+RICE 03,treated,1,mg
